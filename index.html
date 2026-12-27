@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>三角洲行动娱乐抽取器 · 预览版</title>
-<script src="html2canvas.min.js"></script>
+<script src="js/html2canvas.min.js"></script>
 <style>
 *{
     margin: 0;
@@ -28,21 +28,11 @@ body::before{
     position:fixed;
     inset:0;
     z-index:-1;
-    background-image: url("background/2.png");
+    background-image: url("background/2.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     opacity:1;
-}
-.draft-badge{
-    background:#ffcc00;
-    border:2px solid #000;
-    border-radius:20px;
-    padding:3px 12px;
-    font-size:12px;
-    font-weight:900;
-    margin-bottom:10px;
-    box-shadow:2px 2px 0 #000;
 }
 h1{
     margin-bottom: 18px;
@@ -429,7 +419,6 @@ h1 span:nth-child(9){ font-size:36px; color:#ff4400; }
 </style>
 </head>
 <body>
-<div class="draft-badge">🧪 预览副本 · 核实满意后再合并到正式版</div>
 <h1>
 <span>三</span><span>角</span><span>洲</span><span>行</span><span>动</span><span>全</span><span>能</span><span>抽</span><span>取</span><span>器</span>
 </h1>
@@ -487,7 +476,7 @@ h1 span:nth-child(9){ font-size:36px; color:#ff4400; }
 </div>
 
 <div class="result-banner" id="resultBanner">
-    <img id="bannerImg" src="assets/placeholder.png" alt="抽取结果" />
+    <img id="bannerImg" src="assets/placeholder.webp" alt="抽取结果" />
     <div class="banner-name" id="bannerName"></div>
     <div class="banner-tag" id="bannerTag"></div>
 </div>
@@ -511,144 +500,144 @@ h1 span:nth-child(9){ font-size:36px; color:#ff4400; }
 
 <script>
 const ITEM_POOL = {
-    "M4A1突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_m4a1.png", "sub": ""},
-    "AN94突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_an94.png", "sub": ""},
-    "MDR突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_mdr.png", "sub": ""},
-    "RM277突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_rm277.png", "sub": ""},
-    "K416突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_k416.png", "sub": ""},
-    "AKM突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_akm.png", "sub": ""},
-    "KC17突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_kc17.png", "sub": ""},
-    "AK-12突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_ak12.png", "sub": ""},
-    "SCAR-H战斗步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_scarh.png", "sub": ""},
-    "腾龙突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_tenglong.png", "sub": ""},
-    "QBZ-95-1": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_qbz951.png", "sub": ""},
-    "AUG突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_aug.png", "sub": ""},
-    "G3战斗步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_g3.png", "sub": ""},
-    "ASh-12战斗步枪": {"weight": 0.5, "type": "weapon", "category": "rifle", "img": "assets/w_ash12.png", "sub": ""},
-    "AS-Val巨浪": {"weight": 0.1, "type": "weapon", "category": "rifle", "img": "assets/w_asval.png", "sub": ""},
-    "M7战斗步枪": {"weight": 0.1, "type": "weapon", "category": "rifle", "img": "assets/w_m7.png", "sub": ""},
-    "K437突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_k437.png", "sub": ""},
-    "MK47突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_mk47.png", "sub": ""},
-    "AR57突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_ar57.png", "sub": ""},
-    "MCX LT突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_mcxtl.png", "sub": ""},
-    "SG552突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_sg552.png", "sub": ""},
-    "PTR-32突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_ptr32.png", "sub": ""},
-    "CAR-15突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_car15.png", "sub": ""},
-    "M16A4突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_m16a4.png", "sub": ""},
-    "AKS-74U突击步枪": {"weight": 1.5, "type": "weapon", "category": "rifle", "img": "assets/w_aks74u.png", "sub": ""},
-    "Vector冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_vector.png", "sub": ""},
-    "P90冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_p90.png", "sub": ""},
-    "汤姆逊冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_tompson.png", "sub": ""},
-    "MP5冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_mp5.png", "sub": ""},
-    "MP7冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_mp7.png", "sub": ""},
-    "UZI冲锋枪": {"weight": 1.5, "type": "weapon", "category": "smg", "img": "assets/s_uzi.png", "sub": ""},
-    "野牛冲锋枪": {"weight": 1.5, "type": "weapon", "category": "smg", "img": "assets/s_bison.png", "sub": ""},
-    "QCQ171冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_qcq171.png", "sub": ""},
-    "MK4冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_mk4.png", "sub": ""},
-    "SR-3M紧凑突击步枪": {"weight": 1.5, "type": "weapon", "category": "smg", "img": "assets/s_sr3m.png", "sub": ""},
-    "SMG-45冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_smg45.png", "sub": ""},
-    "勇士冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_yongshi.png", "sub": ""},
-    "SV-98狙击枪": {"weight": 2, "type": "weapon", "category": "sniper", "img": "assets/n_sv98.png", "sub": ""},
-    "R93狙击枪": {"weight": 2, "type": "weapon", "category": "sniper", "img": "assets/n_r93.png", "sub": ""},
-    "M700狙击枪": {"weight": 2, "type": "weapon", "category": "sniper", "img": "assets/n_m700.png", "sub": ""},
-    "AWM狙击枪": {"weight": 1, "type": "weapon", "category": "sniper", "img": "assets/n_awm.png", "sub": ""},
-    "巴雷特": {"weight": 1, "type": "weapon", "category": "sniper", "img": "assets/placeholder.png", "sub": ""},
-    "M82狙击步枪": {"weight": 1, "type": "weapon", "category": "sniper", "img": "assets/n_m82.png", "sub": ""},
-    "M870霰弹枪": {"weight": 1.5, "type": "weapon", "category": "shotgun", "img": "assets/g_m870.png", "sub": ""},
-    "FS-12霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_fs12.png", "sub": ""},
-    "M1014霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_m1014.png", "sub": ""},
-    "S12K霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_s12k.png", "sub": ""},
-    "725双管霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_725.png", "sub": ""},
-    "SVCH精确射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_svch.png", "sub": ""},
-    "Mini-14": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_min14.png", "sub": ""},
-    "SKS射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_sks.png", "sub": ""},
-    "VSS射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_vss.png", "sub": ""},
-    "SVD射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_svd.png", "sub": ""},
-    "SR-25射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_sr25.png", "sub": ""},
-    "M14": {"weight": 0.5, "type": "weapon", "category": "dmr", "img": "assets/d_m14.png", "sub": ""},
-    "PSG-1射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_psg1.png", "sub": ""},
-    "杠杆式步枪": {"weight": 1.5, "type": "weapon", "category": "dmr", "img": "assets/d_lever.png", "sub": ""},
-    "SR9射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_sr9.png", "sub": ""},
-    "PKM通用机枪": {"weight": 2, "type": "weapon", "category": "lmg", "img": "assets/l_pkm.png", "sub": ""},
-    "M249轻机枪": {"weight": 2, "type": "weapon", "category": "lmg", "img": "assets/l_m249.png", "sub": ""},
-    "QJB-201机枪": {"weight": 2, "type": "weapon", "category": "lmg", "img": "assets/l_qjb201.png", "sub": ""},
-    "M250通用机枪": {"weight": 0.1, "type": "weapon", "category": "lmg", "img": "assets/l_m250.png", "sub": ""},
-    "G18手枪": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_g18.png", "sub": ""},
-    "沙漠之鹰": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_deagle.png", "sub": ""},
-    "93R手枪": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_93r.png", "sub": ""},
-    ".357左轮": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_357.png", "sub": ""},
-    "M1911": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_m1911.png", "sub": ""},
-    "G17": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_g17.png", "sub": ""},
-    "QSZ92G": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_qsz92g.png", "sub": ""},
-    "复合弓": {"weight": 1, "type": "weapon", "category": "special", "img": "assets/x_bow.png", "sub": ""},
-    "老式钢盔(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_oldsteel.png"},
-    "安保头盔(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_security.png"},
-    "奔尼帽(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_boonie.png"},
-    "户外棒球帽(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_cap.png"},
-    "H01战术头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_h01.png"},
-    "DRO战术头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_dro.png"},
-    "复古摩托头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_retro_moto.png"},
-    "MC 防弹头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_mc.png"},
-    "防暴头盔(3级)": {"weight": 3, "type": "helmet", "img": "assets/h_riot.png"},
-    "DAS 防弹头盔(3级)": {"weight": 3, "type": "helmet", "img": "assets/h_das.png"},
-    "H07战术头盔(3级)": {"weight": 3, "type": "helmet", "img": "assets/h_h07.png"},
-    "MC201防弹头盔(3级)": {"weight": 3.5, "type": "helmet", "img": "assets/h_mc201.png"},
-    "D6 战术头盔(4级)": {"weight": 0.5, "type": "helmet", "img": "assets/h_d6.png"},
-    "MHS战术头盔(4级)": {"weight": 0.5, "type": "helmet", "img": "assets/h_mhs.png"},
-    "GT1战术头盔(4级)": {"weight": 0.6, "type": "helmet", "img": "assets/h_gt1.png"},
-    "DICH训练头盔(4级)": {"weight": 0.6, "type": "helmet", "img": "assets/h_dich_train.png"},
-    "Mask-1铁壁头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_mask1.png"},
-    "H09 防暴头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_h09.png"},
-    "GN 重型头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_gn_heavy.png"},
-    "GN久战重型夜视头盔(5级)": {"weight": 0.1, "type": "helmet", "img": "assets/h_gn_longnv.png"},
-    "DICH-1战术头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_dich1.png"},
-    "GN 重型夜视头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_gn_nv.png"},
-    "不要头【我很猛】": {"weight": 0.4, "type": "helmet", "img": "assets/placeholder.png"},
-    "摩托马甲(1级)": {"weight": 1, "type": "armor", "img": "assets/a_moto.png"},
-    "安保防弹衣(1级)": {"weight": 1, "type": "armor", "img": "assets/a_security.png"},
-    "轻型防弹衣(1级)": {"weight": 1, "type": "armor", "img": "assets/a_light.png"},
-    "简易防刺服(2级)": {"weight": 1, "type": "armor", "img": "assets/a_stab.png"},
-    "TG战术防弹衣(2级)": {"weight": 1, "type": "armor", "img": "assets/a_tg.png"},
-    "通用战术背心(2级)": {"weight": 1, "type": "armor", "img": "assets/a_universal.png"},
-    "Hvk快拆防弹衣(3级)": {"weight": 1, "type": "armor", "img": "assets/a_hvkquick.png"},
-    "制式防弹背心(3级)": {"weight": 3, "type": "armor", "img": "assets/a_standard.png"},
-    "TG-H防弹衣(3级)": {"weight": 3.5, "type": "armor", "img": "assets/a_tgh.png"},
-    "射手战术背心(3级)": {"weight": 3.5, "type": "armor", "img": "assets/a_marksman.png"},
-    "武士防弹背心(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_samurai.png"},
-    "突击手防弹背心(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_assault.png"},
-    "DT-AVS防弹衣(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_dtavs.png"},
-    "HMP特勤防弹衣(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_hmp.png"},
-    "MK-2战术背心(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_mk2.png"},
-    "Hvk-2防弹衣(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_hvk2.png"},
-    "精英防弹背心(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_elite.png"},
-    "FS复合防弹衣(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_fs.png"},
-    "重型突击背心(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_heavy_assault.png"},
-    "不要甲【我很猛】": {"weight": 0.4, "type": "armor", "img": "assets/placeholder.png"},
-    "红狼": {"weight": 1, "type": "operator", "img": "assets/op01.png", "sub": "凯·席尔瓦 | 突击"},
-    "野火": {"weight": 1, "type": "operator", "img": "assets/op04.png", "sub": "维罗妮卡·卡尔多佐 | 突击"},
-    "无名": {"weight": 1, "type": "operator", "img": "assets/op02.png", "sub": "埃利·德·蒙贝尔 | 突击"},
-    "威龙": {"weight": 1, "type": "operator", "img": "assets/op03.png", "sub": "王宇吴 | 突击"},
-    "疾风": {"weight": 1, "type": "operator", "img": "assets/op05.png", "sub": "克莱尔·安·拜尔斯 | 突击"},
-    "牧羊人": {"weight": 1, "type": "operator", "img": "assets/op06.png", "sub": "泰瑞·缪萨 | 工程"},
-    "液氮": {"weight": 1, "type": "operator", "img": "assets/op09.png", "sub": "加布里埃尔·默里尔 | 工程"},
-    "乌鲁鲁": {"weight": 1, "type": "operator", "img": "assets/op10.png", "sub": "大卫·费莱尔 | 工程"},
-    "深蓝": {"weight": 1, "type": "operator", "img": "assets/op11.png", "sub": "阿列克谢 | 工程"},
-    "比特": {"weight": 1, "type": "operator", "img": "assets/op12.png", "sub": "拉希德 | 工程"},
-    "蜂医": {"weight": 1, "type": "operator", "img": "assets/op13.png", "sub": "罗伊·斯米 | 支援"},
-    "蛊": {"weight": 1, "type": "operator", "img": "assets/op07.png", "sub": "佐娅 | 支援"},
-    "蝶": {"weight": 1, "type": "operator", "img": "assets/op08.png", "sub": "莉娜 | 支援"},
-    "旅人": {"weight": 1, "type": "operator", "img": "assets/op14.png", "sub": "罗温·沃尔什 | 支援"},
-    "露娜": {"weight": 1, "type": "operator", "img": "assets/op15.png", "sub": "金卢娜 | 侦查"},
-    "银翼": {"weight": 1, "type": "operator", "img": "assets/op17.png", "sub": "兰登 | 侦查"},
-    "骇爪": {"weight": 1, "type": "operator", "img": "assets/op16.png", "sub": "麦晓雯 | 侦查"},
-    "零号大坝-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "长弓溪谷-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "巴克什-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "航天基地-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "AZ3核电站-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "巴克什-绝密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "航天基地-绝密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
-    "潮汐监狱-绝密": {"weight": 1, "type": "map", "img": "assets/placeholder.png"},
+    "M4A1突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_m4a1.webp", "sub": ""},
+    "AN94突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_an94.webp", "sub": ""},
+    "MDR突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_mdr.webp", "sub": ""},
+    "RM277突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_rm277.webp", "sub": ""},
+    "K416突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_k416.webp", "sub": ""},
+    "AKM突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_akm.webp", "sub": ""},
+    "KC17突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_kc17.webp", "sub": ""},
+    "AK-12突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_ak12.webp", "sub": ""},
+    "SCAR-H战斗步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_scarh.webp", "sub": ""},
+    "腾龙突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_tenglong.webp", "sub": ""},
+    "QBZ-95-1": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_qbz951.webp", "sub": ""},
+    "AUG突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_aug.webp", "sub": ""},
+    "G3战斗步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_g3.webp", "sub": ""},
+    "ASh-12战斗步枪": {"weight": 0.5, "type": "weapon", "category": "rifle", "img": "assets/w_ash12.webp", "sub": ""},
+    "AS-Val巨浪": {"weight": 0.1, "type": "weapon", "category": "rifle", "img": "assets/w_asval.webp", "sub": ""},
+    "M7战斗步枪": {"weight": 0.1, "type": "weapon", "category": "rifle", "img": "assets/w_m7.webp", "sub": ""},
+    "K437突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_k437.webp", "sub": ""},
+    "MK47突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_mk47.webp", "sub": ""},
+    "AR57突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_ar57.webp", "sub": ""},
+    "MCX LT突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_mcxtl.webp", "sub": ""},
+    "SG552突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_sg552.webp", "sub": ""},
+    "PTR-32突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_ptr32.webp", "sub": ""},
+    "CAR-15突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_car15.webp", "sub": ""},
+    "M16A4突击步枪": {"weight": 2, "type": "weapon", "category": "rifle", "img": "assets/w_m16a4.webp", "sub": ""},
+    "AKS-74U突击步枪": {"weight": 1.5, "type": "weapon", "category": "rifle", "img": "assets/w_aks74u.webp", "sub": ""},
+    "Vector冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_vector.webp", "sub": ""},
+    "P90冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_p90.webp", "sub": ""},
+    "汤姆逊冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_tompson.webp", "sub": ""},
+    "MP5冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_mp5.webp", "sub": ""},
+    "MP7冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_mp7.webp", "sub": ""},
+    "UZI冲锋枪": {"weight": 1.5, "type": "weapon", "category": "smg", "img": "assets/s_uzi.webp", "sub": ""},
+    "野牛冲锋枪": {"weight": 1.5, "type": "weapon", "category": "smg", "img": "assets/s_bison.webp", "sub": ""},
+    "QCQ171冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_qcq171.webp", "sub": ""},
+    "MK4冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_mk4.webp", "sub": ""},
+    "SR-3M紧凑突击步枪": {"weight": 1.5, "type": "weapon", "category": "smg", "img": "assets/s_sr3m.webp", "sub": ""},
+    "SMG-45冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_smg45.webp", "sub": ""},
+    "勇士冲锋枪": {"weight": 2, "type": "weapon", "category": "smg", "img": "assets/s_yongshi.webp", "sub": ""},
+    "SV-98狙击枪": {"weight": 2, "type": "weapon", "category": "sniper", "img": "assets/n_sv98.webp", "sub": ""},
+    "R93狙击枪": {"weight": 2, "type": "weapon", "category": "sniper", "img": "assets/n_r93.webp", "sub": ""},
+    "M700狙击枪": {"weight": 2, "type": "weapon", "category": "sniper", "img": "assets/n_m700.webp", "sub": ""},
+    "AWM狙击枪": {"weight": 1, "type": "weapon", "category": "sniper", "img": "assets/n_awm.webp", "sub": ""},
+    "巴雷特": {"weight": 1, "type": "weapon", "category": "sniper", "img": "assets/placeholder.webp", "sub": ""},
+    "M82狙击步枪": {"weight": 1, "type": "weapon", "category": "sniper", "img": "assets/n_m82.webp", "sub": ""},
+    "M870霰弹枪": {"weight": 1.5, "type": "weapon", "category": "shotgun", "img": "assets/g_m870.webp", "sub": ""},
+    "FS-12霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_fs12.webp", "sub": ""},
+    "M1014霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_m1014.webp", "sub": ""},
+    "S12K霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_s12k.webp", "sub": ""},
+    "725双管霰弹枪": {"weight": 2, "type": "weapon", "category": "shotgun", "img": "assets/g_725.webp", "sub": ""},
+    "SVCH精确射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_svch.webp", "sub": ""},
+    "Mini-14": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_min14.webp", "sub": ""},
+    "SKS射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_sks.webp", "sub": ""},
+    "VSS射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_vss.webp", "sub": ""},
+    "SVD射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_svd.webp", "sub": ""},
+    "SR-25射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_sr25.webp", "sub": ""},
+    "M14": {"weight": 0.5, "type": "weapon", "category": "dmr", "img": "assets/d_m14.webp", "sub": ""},
+    "PSG-1射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_psg1.webp", "sub": ""},
+    "杠杆式步枪": {"weight": 1.5, "type": "weapon", "category": "dmr", "img": "assets/d_lever.webp", "sub": ""},
+    "SR9射手步枪": {"weight": 2, "type": "weapon", "category": "dmr", "img": "assets/d_sr9.webp", "sub": ""},
+    "PKM通用机枪": {"weight": 2, "type": "weapon", "category": "lmg", "img": "assets/l_pkm.webp", "sub": ""},
+    "M249轻机枪": {"weight": 2, "type": "weapon", "category": "lmg", "img": "assets/l_m249.webp", "sub": ""},
+    "QJB-201机枪": {"weight": 2, "type": "weapon", "category": "lmg", "img": "assets/l_qjb201.webp", "sub": ""},
+    "M250通用机枪": {"weight": 0.1, "type": "weapon", "category": "lmg", "img": "assets/l_m250.webp", "sub": ""},
+    "G18手枪": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_g18.webp", "sub": ""},
+    "沙漠之鹰": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_deagle.webp", "sub": ""},
+    "93R手枪": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_93r.webp", "sub": ""},
+    ".357左轮": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_357.webp", "sub": ""},
+    "M1911": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_m1911.webp", "sub": ""},
+    "G17": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_g17.webp", "sub": ""},
+    "QSZ92G": {"weight": 1, "type": "weapon", "category": "pistol", "img": "assets/p_qsz92g.webp", "sub": ""},
+    "复合弓": {"weight": 1, "type": "weapon", "category": "special", "img": "assets/x_bow.webp", "sub": ""},
+    "老式钢盔(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_oldsteel.webp"},
+    "安保头盔(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_security.webp"},
+    "奔尼帽(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_boonie.webp"},
+    "户外棒球帽(1级)": {"weight": 1, "type": "helmet", "img": "assets/h_cap.webp"},
+    "H01战术头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_h01.webp"},
+    "DRO战术头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_dro.webp"},
+    "复古摩托头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_retro_moto.webp"},
+    "MC 防弹头盔(2级)": {"weight": 1, "type": "helmet", "img": "assets/h_mc.webp"},
+    "防暴头盔(3级)": {"weight": 3, "type": "helmet", "img": "assets/h_riot.webp"},
+    "DAS 防弹头盔(3级)": {"weight": 3, "type": "helmet", "img": "assets/h_das.webp"},
+    "H07战术头盔(3级)": {"weight": 3, "type": "helmet", "img": "assets/h_h07.webp"},
+    "MC201防弹头盔(3级)": {"weight": 3.5, "type": "helmet", "img": "assets/h_mc201.webp"},
+    "D6 战术头盔(4级)": {"weight": 0.5, "type": "helmet", "img": "assets/h_d6.webp"},
+    "MHS战术头盔(4级)": {"weight": 0.5, "type": "helmet", "img": "assets/h_mhs.webp"},
+    "GT1战术头盔(4级)": {"weight": 0.6, "type": "helmet", "img": "assets/h_gt1.webp"},
+    "DICH训练头盔(4级)": {"weight": 0.6, "type": "helmet", "img": "assets/h_dich_train.webp"},
+    "Mask-1铁壁头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_mask1.webp"},
+    "H09 防暴头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_h09.webp"},
+    "GN 重型头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_gn_heavy.webp"},
+    "GN久战重型夜视头盔(5级)": {"weight": 0.1, "type": "helmet", "img": "assets/h_gn_longnv.webp"},
+    "DICH-1战术头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_dich1.webp"},
+    "GN 重型夜视头盔(5级)": {"weight": 0.2, "type": "helmet", "img": "assets/h_gn_nv.webp"},
+    "不要头【我很猛】": {"weight": 0.4, "type": "helmet", "img": "assets/placeholder.webp"},
+    "摩托马甲(1级)": {"weight": 1, "type": "armor", "img": "assets/a_moto.webp"},
+    "安保防弹衣(1级)": {"weight": 1, "type": "armor", "img": "assets/a_security.webp"},
+    "轻型防弹衣(1级)": {"weight": 1, "type": "armor", "img": "assets/a_light.webp"},
+    "简易防刺服(2级)": {"weight": 1, "type": "armor", "img": "assets/a_stab.webp"},
+    "TG战术防弹衣(2级)": {"weight": 1, "type": "armor", "img": "assets/a_tg.webp"},
+    "通用战术背心(2级)": {"weight": 1, "type": "armor", "img": "assets/a_universal.webp"},
+    "Hvk快拆防弹衣(3级)": {"weight": 1, "type": "armor", "img": "assets/a_hvkquick.webp"},
+    "制式防弹背心(3级)": {"weight": 3, "type": "armor", "img": "assets/a_standard.webp"},
+    "TG-H防弹衣(3级)": {"weight": 3.5, "type": "armor", "img": "assets/a_tgh.webp"},
+    "射手战术背心(3级)": {"weight": 3.5, "type": "armor", "img": "assets/a_marksman.webp"},
+    "武士防弹背心(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_samurai.webp"},
+    "突击手防弹背心(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_assault.webp"},
+    "DT-AVS防弹衣(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_dtavs.webp"},
+    "HMP特勤防弹衣(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_hmp.webp"},
+    "MK-2战术背心(4级)": {"weight": 0.5, "type": "armor", "img": "assets/a_mk2.webp"},
+    "Hvk-2防弹衣(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_hvk2.webp"},
+    "精英防弹背心(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_elite.webp"},
+    "FS复合防弹衣(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_fs.webp"},
+    "重型突击背心(5级)": {"weight": 0.2, "type": "armor", "img": "assets/a_heavy_assault.webp"},
+    "不要甲【我很猛】": {"weight": 0.4, "type": "armor", "img": "assets/placeholder.webp"},
+    "红狼": {"weight": 1, "type": "operator", "img": "assets/op01.webp", "sub": "凯·席尔瓦 | 突击"},
+    "野火": {"weight": 1, "type": "operator", "img": "assets/op04.webp", "sub": "维罗妮卡·卡尔多佐 | 突击"},
+    "无名": {"weight": 1, "type": "operator", "img": "assets/op02.webp", "sub": "埃利·德·蒙贝尔 | 突击"},
+    "威龙": {"weight": 1, "type": "operator", "img": "assets/op03.webp", "sub": "王宇吴 | 突击"},
+    "疾风": {"weight": 1, "type": "operator", "img": "assets/op05.webp", "sub": "克莱尔·安·拜尔斯 | 突击"},
+    "牧羊人": {"weight": 1, "type": "operator", "img": "assets/op06.webp", "sub": "泰瑞·缪萨 | 工程"},
+    "液氮": {"weight": 1, "type": "operator", "img": "assets/op09.webp", "sub": "加布里埃尔·默里尔 | 工程"},
+    "乌鲁鲁": {"weight": 1, "type": "operator", "img": "assets/op10.webp", "sub": "大卫·费莱尔 | 工程"},
+    "深蓝": {"weight": 1, "type": "operator", "img": "assets/op11.webp", "sub": "阿列克谢 | 工程"},
+    "比特": {"weight": 1, "type": "operator", "img": "assets/op12.webp", "sub": "拉希德 | 工程"},
+    "蜂医": {"weight": 1, "type": "operator", "img": "assets/op13.webp", "sub": "罗伊·斯米 | 支援"},
+    "蛊": {"weight": 1, "type": "operator", "img": "assets/op07.webp", "sub": "佐娅 | 支援"},
+    "蝶": {"weight": 1, "type": "operator", "img": "assets/op08.webp", "sub": "莉娜 | 支援"},
+    "旅人": {"weight": 1, "type": "operator", "img": "assets/op14.webp", "sub": "罗温·沃尔什 | 支援"},
+    "露娜": {"weight": 1, "type": "operator", "img": "assets/op15.webp", "sub": "金卢娜 | 侦查"},
+    "银翼": {"weight": 1, "type": "operator", "img": "assets/op17.webp", "sub": "兰登 | 侦查"},
+    "骇爪": {"weight": 1, "type": "operator", "img": "assets/op16.webp", "sub": "麦晓雯 | 侦查"},
+    "零号大坝-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "长弓溪谷-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "巴克什-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "航天基地-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "AZ3核电站-机密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "巴克什-绝密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "航天基地-绝密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
+    "潮汐监狱-绝密": {"weight": 1, "type": "map", "img": "assets/placeholder.webp"},
 };
 
 const CAT_LABEL = {
@@ -957,7 +946,7 @@ function buildTrack(pool){
             const div = document.createElement('div');
             div.className = 'case-item';
             div.innerHTML =
-                `<img class="thumb" src="${item.img||'assets/placeholder.png'}" alt="">` +
+                `<img class="thumb" src="${item.img||'assets/placeholder.webp'}" alt="">` +
                 `<div class="nm">${item.text}</div>` +
                 (item.sub ? `<div class="sub">${item.sub}</div>` : '');
             caseTrack.appendChild(div);
@@ -981,7 +970,7 @@ function updateRecord(){
         const row = document.createElement('div');
         row.className = 'rec-row';
         row.innerHTML =
-            `<img class="rec-thumb" src="${meta ? meta.img : 'assets/placeholder.png'}" alt="">` +
+            `<img class="rec-thumb" src="${meta ? meta.img : 'assets/placeholder.webp'}" alt="">` +
             `<div><span class="rec-label">${q.label}：</span><span class="rec-val">${levelBadge(val)}${val}</span></div>`;
         frag.appendChild(row);
     });
@@ -994,7 +983,7 @@ function updateRecord(){
 
 function showBanner(name, label){
     const meta = ITEM_POOL[name];
-    bannerImg.src = (meta && meta.img) || 'assets/placeholder.png';
+    bannerImg.src = (meta && meta.img) || 'assets/placeholder.webp';
     bannerName.innerText = name;
     const cat = meta && meta.category ? CAT_LABEL[meta.category] : "";
     bannerTag.innerText = label + (cat ? ` · ${cat}` : "");
