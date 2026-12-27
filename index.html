@@ -363,92 +363,6 @@ h1 span:nth-child(14){ font-size:46px; color:#ff4400; }
     filter: drop-shadow(0 2px 0 #000);
 }
 
-.flip-wrap{
-    width: 520px;
-    max-width: 100%;
-    margin: 18px auto;
-    display:none;
-    position:relative;
-}
-.flip-wrap.active{
-    display:block;
-}
-.flip-grid{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-.card-item{
-    aspect-ratio: 4 / 5;
-    border:4px solid #000;
-    border-radius:12px;
-    box-shadow:5px 5px 0 #000;
-    cursor:pointer;
-    position:relative;
-    transform-style: preserve-3d;
-    transition: transform 0.25s ease;
-    will-change: transform;
-}
-.card-item:hover{
-    transform: translateY(-4px);
-}
-.card-item.disabled{
-    cursor:not-allowed;
-}
-.card-item.disabled:hover{
-    transform: none;
-}
-.card-item.flipped{
-    transform: rotateY(180deg);
-    cursor: default;
-}
-.card-item.flipped:hover{
-    transform: rotateY(180deg);
-}
-.card-item.selected-result{
-    box-shadow:0 0 0 4px #ffdd00, 6px 6px 0 #000;
-}
-.card-face{
-    position:absolute;
-    inset:0;
-    border-radius:8px;
-    backface-visibility:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:10px;
-    font-weight:bold;
-    font-size:14px;
-    text-align:center;
-    overflow:hidden;
-}
-.card-back{
-    background:
-        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 40%),
-        linear-gradient(160deg, #2288ff, #1155cc);
-    color:#fff;
-    font-size:26px;
-    border:2px solid #000;
-}
-.card-front{
-    background:
-        linear-gradient(160deg, #ffffff, #f7f7f7);
-    color:#111;
-    transform: rotateY(180deg);
-    border:2px solid #000;
-}
-.card-front .card-title{
-    font-size:16px;
-    font-weight:900;
-    color:#ff2255;
-    margin-bottom:6px;
-}
-.card-front .card-sub{
-    font-size:13px;
-    color:#333;
-    line-height:1.4;
-}
-
 .result{
     margin-top:10px;
     font-size:24px;
@@ -514,15 +428,6 @@ h1 span:nth-child(14){ font-size:46px; color:#ff4400; }
     .record h3{font-size:20px;}
     .record p{font-size:16px;line-height:2.2;}
     .result{font-size:21px;}
-    .flip-grid{
-        gap:8px;
-    }
-    .card-front .card-title{
-        font-size:15px;
-    }
-    .card-front .card-sub{
-        font-size:12px;
-    }
     .step-hint{
         font-size:15px;
     }
@@ -534,13 +439,6 @@ h1 span:nth-child(14){ font-size:46px; color:#ff4400; }
 <span>三</span><span>角</span><span>洲</span><span>行</span><span>动</span><span>全</span><span>能</span><span>抽</span><span>取</span><span>器</span>
 </h1>
 <div class="config-panel">
-    <div class="config-section">
-        <div class="config-title">🎰 抽奖模式</div>
-        <div class="diff-group">
-            <button class="diff-btn mode-switch active" data-mode="scroll">滚动开箱</button>
-            <button class="diff-btn mode-switch" data-mode="flip9">翻牌模式</button>
-        </div>
-    </div>
     <div class="config-section">
         <div class="config-title">📦 抽取内容（勾选参与抽取的项目）</div>
         <div class="check-group">
@@ -598,10 +496,6 @@ h1 span:nth-child(14){ font-size:46px; color:#ff4400; }
         <div class="case-track" id="caseTrack"></div>
     </div>
     <div class="case-indicator"></div>
-</div>
-
-<div class="flip-wrap" id="flipWrap">
-    <div class="flip-grid" id="flipGrid"></div>
 </div>
 
 <div class="step-hint" id="stepHint"></div>
@@ -841,10 +735,6 @@ let lastResult = {
     operator: '',
     map: ''
 };
-let drawMode = "scroll";
-let flipCardPool = [];
-let flipFlippedIndex = null;
-let flipTimer = null;
 
 const caseTrack = document.getElementById('caseTrack');
 const spinBtn = document.getElementById('spinBtn');
@@ -856,15 +746,11 @@ const weapAllToggleBtn = document.getElementById('weapAllToggle');
 const copyImageBtn = document.getElementById('copyImageBtn');
 const copyTip = document.getElementById('copyTip');
 const recordWrap = document.getElementById('recordWrap');
-const caseWrapEl = document.querySelector('.case-wrap');
-const flipWrapEl = document.getElementById('flipWrap');
-const flipGridEl = document.getElementById('flipGrid');
 const stepHintEl = document.getElementById('stepHint');
 
 const REPEAT_COUNT = 10;
 const ANIM_DURATION = 4000;
 const EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
-const FLIP_WAIT_MS = 2000; //翻开后固定等待2秒
 
 async function copyResultImage(){
     copyTip.innerText = "正在生成图片...";
@@ -911,24 +797,6 @@ function updateStepHint(){
     }
     stepHintEl.innerText = str;
 }
-
-document.querySelectorAll('.mode-switch').forEach(btn=>{
-    btn.onclick = function(){
-        document.querySelectorAll('.mode-switch').forEach(b=>b.classList.remove('active'));
-        this.classList.add('active');
-        drawMode = this.dataset.mode;
-        if(drawMode === 'scroll'){
-            caseWrapEl.style.display='block';
-            flipWrapEl.classList.remove('active');
-            autoSpinBtn.disabled = false;
-        }else if(drawMode === 'flip9'){
-            caseWrapEl.style.display='none';
-            flipWrapEl.classList.add('active');
-            autoSpinBtn.disabled = true;
-        }
-        if(!isSpinning) resetAll();
-    };
-});
 
 function syncFateBtnState(){
     const isAllSel = ALL_WEAPON_CATS.every(cat=> selectedWeaponCats.includes(cat));
@@ -1107,21 +975,13 @@ function updateRecord(){
 }
 
 function resetAll(){
-    if(flipTimer){
-        clearTimeout(flipTimer);
-        flipTimer = null;
-    }
     spinQueue = buildQueue();
     spinIndex = 0;
     resultSet = {};
     isAutoMode = false;
     isSpinning = false;
-    flipFlippedIndex = null;
     resText.innerText = "";
     copyTip.innerText = "";
-    flipCardPool = [];
-    flipGridEl.innerHTML = '';
-    flipWrapEl.classList.add('active');
 
     const dualGun = document.getElementById('chk-dualGun').checked;
     if(dualGun && selectedWeaponCats.length < 2){
@@ -1135,10 +995,10 @@ function resetAll(){
     }else{
         spinBtn.innerText = `开始抽取（共${spinQueue.length}项）`;
         spinBtn.disabled = false;
-        autoSpinBtn.disabled = (drawMode === "flip9");
+        autoSpinBtn.disabled = false;
     }
     const pool = shuffleArray(getCurrentPool());
-    if(pool.length > 0 && drawMode === "scroll") buildTrack(pool);
+    if(pool.length > 0) buildTrack(pool);
     caseTrack.style.transition = 'none';
     caseTrack.style.transform = 'translateX(0)';
     updateRecord();
@@ -1202,7 +1062,6 @@ function settleResult(current, itemWidthFull, containerWidth){
         spinBtn.innerText = `抽取${next.label}`;
         isSpinning = false;
         spinBtn.disabled = false;
-        autoSpinBtn.disabled = (drawMode === "flip9");
         if(isAutoMode){
             autoSpinBtn.disabled = true;
             spinBtn.disabled = true;
@@ -1223,39 +1082,6 @@ function runSpin(){
         return;
     }
     const current = spinQueue[spinIndex];
-    if(drawMode === "flip9"){
-        let pool = getCurrentPool();
-        if(!pool || pool.length === 0){
-            resText.innerText = "⚠️ 当前选中分类没有可用物品，请重新选择！";
-            spinIndex++;
-            updateStepHint();
-            if(spinIndex >= spinQueue.length){
-                finishAll();
-            }else{
-                isSpinning = false;
-                spinBtn.disabled = false;
-            }
-            return;
-        }
-
-        if(flipFlippedIndex !== null){
-            resetAll();
-            return;
-        }
-
-        flipCardPool = [];
-        for(let i=0;i<9;i++){
-            const rndIdx = weightedRandom(pool, current.key);
-            flipCardPool.push(pool[rndIdx]);
-        }
-        renderFlipCards();
-        resText.innerText = `👆请点击一张卡牌，翻开查看【${current.label}】`;
-        updateStepHint();
-        isSpinning = true;
-        spinBtn.disabled = true;
-        return;
-    }
-
     let pool = getCurrentPool();
     if(pool.length === 0){
         if(current.isDualSecond){
@@ -1330,74 +1156,9 @@ function runSpin(){
     }, ANIM_DURATION);
 }
 
-function renderFlipCards(){
-    flipGridEl.innerHTML = '';
-    flipCardPool.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = "card-item";
-        card.dataset.idx = idx;
-        card.innerHTML = `
-            <div class="card-face card-back">?</div>
-            <div class="card-face card-front">
-                <div class="card-title">${item.text}</div>
-                <div class="card-sub">${item.sub}</div>
-            </div>
-        `;
-        card.onclick = () => handleCardClick(idx);
-        flipGridEl.appendChild(card);
-    });
-}
-
-function handleCardClick(selectedIdx){
-    if(flipFlippedIndex !== null) return;
-    if(!flipCardPool || flipCardPool.length === 0) return;
-
-    const cards = Array.from(flipGridEl.querySelectorAll('.card-item'));
-    const current = spinQueue[spinIndex];
-    const winItem = flipCardPool[selectedIdx];
-    const winText = winItem.text + (winItem.sub ? `（${winItem.sub}）` : '');
-
-    cards.forEach((card, i) => {
-        card.classList.add('disabled');
-        if(i === selectedIdx){
-            card.classList.add('flipped', 'selected-result');
-        }
-    });
-
-    resultSet[current.key + '_' + current.label] = winText;
-    if(current.isDualFirst){
-        dualGunExcludeCat = winItem.category || null;
-    }
-    lastResult[current.key] = winItem.text;
-    flipFlippedIndex = selectedIdx;
-
-    //翻开立刻更新记录，但不做跳转，等待2秒
-    updateRecord();
-    resText.innerText = `✅${current.label}抽到：${winText}`;
-
-    flipTimer = setTimeout(()=>{
-        spinIndex++;
-        updateStepHint();
-        flipGridEl.innerHTML = '';
-
-        if(spinIndex < spinQueue.length){
-            const next = spinQueue[spinIndex];
-            resText.innerText = `✅${current.label}抽到：${winText}｜即将抽取【${next.label}】`;
-            flipFlippedIndex = null;
-            isSpinning = false;
-            runSpin();
-        }else{
-            finishAll(winText, current.label);
-        }
-    }, FLIP_WAIT_MS);
-}
-
 function finishAll(lastItem='', lastLabel=''){
     isSpinning = false;
     isAutoMode = false;
-    flipFlippedIndex = null;
-    flipGridEl.innerHTML = '';
-    flipWrapEl.classList.remove('active');
     stepHintEl.innerText = "🎉所有项目抽取完成！";
     if(lastItem){
         resText.innerText = `🎉全部抽取完成！${lastLabel}：${lastItem}，点击【重置重来】重新开始`;
@@ -1406,13 +1167,12 @@ function finishAll(lastItem='', lastLabel=''){
     }
     spinBtn.innerText = "重新抽取";
     spinBtn.disabled = false;
-    autoSpinBtn.disabled = (drawMode === "flip9");
+    autoSpinBtn.disabled = false;
 }
 
 spinBtn.addEventListener('click', runSpin);
 autoSpinBtn.addEventListener('click',function(){
     if(isSpinning) return;
-    if(drawMode === "flip9") return;
     if(spinIndex >= spinQueue.length){
         resetAll();
     }
