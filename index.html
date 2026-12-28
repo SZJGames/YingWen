@@ -266,24 +266,24 @@ h1 span:nth-child(9){ font-size:36px; color:#ff4400; }
     font-weight:900;
     color:#000;
     padding:6px;
-    line-height:1.25;
+    line-height:1.2;
     word-break:break-all;
     box-shadow:3px 3px 0 #000;
     overflow:hidden;
 }
 .case-item:nth-child(even){ background:#ffdd22; }
 .case-item .thumb{
-    width:134px;
-    height:94px;
+    width:112px;
+    height:70px;
     object-fit:contain;
     background:radial-gradient(circle at 50% 35%, #eef3f8 0%, #c4d1dc 100%);
     border-radius:6px;
-    margin-bottom:6px;
+    margin-bottom:5px;
     border:1px solid #000;
     filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
 }
-.case-item .nm{ font-size:12.5px; }
-.case-item .sub{ font-size:11px; color:#222; font-weight:bold; margin-top:2px; }
+.case-item .nm{ font-size:12.5px; line-height:1.2; white-space:normal; }
+.case-item .sub{ font-size:10.5px; color:#222; font-weight:bold; margin-top:2px; line-height:1.2; white-space:normal; overflow-wrap:anywhere; }
 .case-indicator{
     position:absolute;
     top:0; bottom:0; left:50%;
@@ -392,8 +392,8 @@ h1 span:nth-child(9){ font-size:36px; color:#ff4400; }
     flex-shrink:0;
     filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
 }
-.rec-label{ font-weight:900; color:#555; font-size:15px; }
-.rec-val{ font-size:16px; font-weight:bold; color:#111; }
+.rec-label{ font-weight:900; color:#555; font-size:15px; white-space:nowrap; }
+.rec-val{ font-size:16px; font-weight:bold; color:#111; overflow-wrap:anywhere; min-width:0; }
 .tips{
     margin-top:16px;
     color:#ffffff;
@@ -406,8 +406,10 @@ h1 span:nth-child(9){ font-size:36px; color:#ff4400; }
 }
 @media(max-width:650px){
     .case-container{height:132px;}
-    .case-item{ width:112px; height:104px; }
-    .case-item .thumb{ width:104px; height:64px; }
+    .case-item{ width:112px; height:108px; }
+    .case-item .thumb{ width:88px; height:56px; }
+    .case-item .nm{ font-size:11.5px; }
+    .case-item .sub{ font-size:9.5px; }
     h1 span{ font-size: clamp(16px,3vw,36px); }
     .config-panel{padding:16px;}
     #spinBtn{padding:15px 40px;font-size:18px;}
@@ -616,7 +618,7 @@ const ITEM_POOL = {
     "红狼": {"weight": 1, "type": "operator", "img": "assets/op01.webp", "sub": "凯·席尔瓦 | 突击"},
     "野火": {"weight": 1, "type": "operator", "img": "assets/op05.webp", "sub": "维罗妮卡·卡尔多佐 | 突击"},
     "无名": {"weight": 1, "type": "operator", "img": "assets/op03.webp", "sub": "埃利·德·蒙贝尔 | 突击"},
-    "威龙": {"weight": 1, "type": "operator", "img": "assets/op02.webp", "sub": "王宇吴 | 突击"},
+    "威龙": {"weight": 1, "type": "operator", "img": "assets/op02.webp", "sub": "王宇昊 | 突击"},
     "疾风": {"weight": 1, "type": "operator", "img": "assets/op04.webp", "sub": "克莱尔·安·拜尔斯 | 突击"},
     "牧羊人": {"weight": 1, "type": "operator", "img": "assets/op10.webp", "sub": "泰瑞·缪萨 | 工程"},
     "液氮": {"weight": 1, "type": "operator", "img": "assets/op12.webp", "sub": "加布里埃尔·默里尔 | 工程"},
@@ -939,16 +941,36 @@ function getCurrentPool(){
     return [];
 }
 
+function bindImgError(img, fallback){
+    const fb = fallback || 'assets/placeholder.webp';
+    img.addEventListener('error', function onErr(){
+        img.removeEventListener('error', onErr);
+        if(img.getAttribute('src') !== fb) img.src = fb;
+    });
+}
+
 function buildTrack(pool){
     caseTrack.innerHTML = '';
     for(let r=0;r<REPEAT_COUNT;r++){
         pool.forEach(item=>{
             const div = document.createElement('div');
             div.className = 'case-item';
-            div.innerHTML =
-                `<img class="thumb" src="${item.img||'assets/placeholder.webp'}" alt="">` +
-                `<div class="nm">${item.text}</div>` +
-                (item.sub ? `<div class="sub">${item.sub}</div>` : '');
+            const img = document.createElement('img');
+            img.className = 'thumb';
+            img.alt = '';
+            img.src = item.img || 'assets/placeholder.webp';
+            bindImgError(img);
+            div.appendChild(img);
+            const nm = document.createElement('div');
+            nm.className = 'nm';
+            nm.textContent = item.text;
+            div.appendChild(nm);
+            if(item.sub){
+                const sub = document.createElement('div');
+                sub.className = 'sub';
+                sub.textContent = item.sub;
+                div.appendChild(sub);
+            }
             caseTrack.appendChild(div);
         });
     }
@@ -969,9 +991,14 @@ function updateRecord(){
         const meta = ITEM_POOL[bare] || ITEM_POOL[val];
         const row = document.createElement('div');
         row.className = 'rec-row';
-        row.innerHTML =
-            `<img class="rec-thumb" src="${meta ? meta.img : 'assets/placeholder.webp'}" alt="">` +
-            `<div><span class="rec-label">${q.label}：</span><span class="rec-val">${levelBadge(val)}${val}</span></div>`;
+        const rImg = document.createElement('img');
+        rImg.className = 'rec-thumb';
+        rImg.src = meta ? meta.img : 'assets/placeholder.webp';
+        bindImgError(rImg);
+        const info = document.createElement('div');
+        info.innerHTML = `<span class="rec-label">${q.label}：</span><span class="rec-val">${levelBadge(val)}${val}</span>`;
+        row.appendChild(rImg);
+        row.appendChild(info);
         frag.appendChild(row);
     });
     recordList.innerHTML = '';
@@ -984,6 +1011,7 @@ function updateRecord(){
 function showBanner(name, label){
     const meta = ITEM_POOL[name];
     bannerImg.src = (meta && meta.img) || 'assets/placeholder.webp';
+    bindImgError(bannerImg);
     bannerName.innerText = name;
     const cat = meta && meta.category ? CAT_LABEL[meta.category] : "";
     bannerTag.innerText = label + (cat ? ` · ${cat}` : "");
